@@ -1,5 +1,7 @@
 # Funloom Game Integration Skill
 
+[简体中文](README.zh-CN.md)
+
 This repository provides assistant skills for integrating web and H5 games with Funloom. It routes Funloom-hosted Advanced Custom Games to Hosted SDK 2.0 and externally deployed games to the Browser/Server SDK and OpenAPI flows.
 
 ## Codex
@@ -33,6 +35,29 @@ Install by copying that folder into your Claude skills directory:
 ```
 
 Then ask Claude Code to use `funloom-game-integration` for the integration task.
+
+## DeepSeek Harness
+
+The repository root is also a DeepSeek Harness skill. Install it into the user-level or project-level skill directory.
+
+Windows PowerShell:
+
+```powershell
+git clone https://github.com/EndlessNeo/funloom-game-integration.git "$env:USERPROFILE\.dsh\skills\funloom-game-integration"
+```
+
+macOS/Linux:
+
+```bash
+git clone https://github.com/EndlessNeo/funloom-game-integration.git "$HOME/.dsh/skills/funloom-game-integration"
+```
+
+For a project-local installation, clone the repository into `.dsh/skills/funloom-game-integration` at the project root. Then enable or invoke `funloom-game-integration` from DeepSeek Harness by its skill name.
+
+## Language
+
+- English: this file
+- 简体中文: [README.zh-CN.md](README.zh-CN.md)
 
 ## Notes
 
