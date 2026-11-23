@@ -1,8 +1,12 @@
-# Funloom Game Integration Skill
+# Funloom Custom Mode Game Integration SDK Guide Skill
 
 [简体中文](README.zh-CN.md)
 
-This repository provides assistant skills for integrating web and H5 games with Funloom. It routes Funloom-hosted Advanced Custom Games to Hosted SDK 2.0 and externally deployed games to the Browser/Server SDK and OpenAPI flows.
+This repository provides an AI assistant guide for connecting web and H5 games to Funloom custom mode. It is a guidance skill, not an SDK package that runs inside your game.
+
+The skill first checks the target game project and helps determine whether the game will run inside Funloom custom mode or on your own site/server. It then guides the appropriate integration path: Hosted SDK 2.0 for Funloom-hosted games, or Browser/Server SDK and OpenAPI for externally deployed games.
+
+It can guide you through player identity, Funloom items and wallet, recharge, AI, webhooks, deployment, error handling, and testing without requiring you to understand every SDK detail in advance.
 
 ## Codex
 
@@ -59,8 +63,16 @@ For a project-local installation, clone the repository into `.dsh/skills/funloom
 - English: this file
 - 简体中文: [README.zh-CN.md](README.zh-CN.md)
 
-## Notes
+## Before You Start
 
-- Keep app secrets, webhook secrets, payment keys, and model provider keys out of browser code and Git history.
-- External-game onboarding should start from Funloom platform developer mode, where the creator obtains the external game `appId` and one-time `appSecret`. Hosted Advanced Custom Games do not need those external-game credentials.
-- The assistant should inspect the target game project before asking detailed implementation questions.
+- Prepare the local path or repository of the web/H5 game you want to connect.
+- Decide where the game will run. If you are not sure, let the assistant inspect the project and explain the two options first.
+- If the game will run inside Funloom custom mode, you normally do not need an external-game `appId` or `appSecret`.
+- If the game will run on your own site or server, create an external game in Funloom developer mode and obtain its `appId` and one-time `appSecret`.
+
+## Important Notes
+
+- This repository provides integration guidance. It does not replace the Funloom SDK, create a game account, or deploy your game automatically.
+- Do not put `appSecret`, webhook secrets, payment keys, or model provider keys in browser code or Git history. External-game secrets belong on the server or serverless side.
+- Do not use the external-game OAuth, binding, or OpenAPI flow for capabilities already provided by a confirmed Funloom-hosted game.
+- The assistant should inspect your actual game project before asking detailed technical questions or proposing new database tables.
