@@ -32,6 +32,16 @@ If the project cannot be inspected, say exactly why and ask for the missing path
 7. Implement with minimal scoped changes, preserving existing AI configuration and adding Funloom as a switchable provider rather than replacing local settings.
 8. Verify with the smallest meaningful build, test, or route check. For browser auth/recharge flows, verify the whole redirect loop, including direct access to callback/return deep links and JS/CSS MIME types after deployment. Then explain required manual deployment or secret configuration.
 
+## Choose The Runtime First
+
+Before recommending an SDK or designing integration work, establish where the game will run:
+
+- If the game package will be uploaded to Funloom Advanced Custom Game mode and played in Funloom's hosted iframe, use Hosted SDK 2.0 (`@funloom/sdk/hosted`). This applies to static H5 games and games that also have their own backend.
+- If the game will run on the developer's own site, server, or another platform, use the external-game Browser/Server SDK and OpenAPI flow.
+- If the runtime is unclear, inspect the project and ask whether it will run in Advanced Custom Game or on the developer's own site/server. Static H5 alone does not decide the integration.
+
+For Hosted games, do not add external-game OAuth, `appSecret`, Browser/Server clients, external-user binding, or OpenAPI callbacks for capabilities already provided by the host. Use the host bridge for player identity, saves, configured items, AI, wallet, and recharge when enabled. Direct local HTML or an ordinary dev server cannot verify the Hosted bridge; run end-to-end tests through Funloom creator testing. Read [references/hosted-sdk-2.md](references/hosted-sdk-2.md) for the Hosted contract.
+
 ## Default Assumptions
 
 - For external creators, default to Funloom production endpoints. Do not expose test-environment choices in ordinary onboarding unless the user says they are doing internal testing.
@@ -47,6 +57,7 @@ If the project cannot be inspected, say exactly why and ask for the missing path
 - Browser code must not receive `appSecret` or payment secrets.
 - Chargeable AI, diamond deduction, item exchange, and webhook verification belong on the server or serverless side.
 - All diamond deductions require an idempotency key.
+- For an external App with configured AI scenes, the platform scene owns provider, channel, model, and billing policy. Request `provider`, `channel`, `model`, and `diamondCost` values do not override that policy; chat `maxTokens` remains caller-controlled. The no-scene legacy App path retains compatibility with the older request fields.
 - For chargeable AI, a stable `idempotencyKey` makes the wallet consume operation idempotent but does not deduplicate the model/provider call. The current flow calls the provider before consuming diamonds; handle provider success followed by consume failure as a separate API-error path.
 - The current external OpenAPI binding behavior is automatic within one `appId`: auth-code exchange and direct link can replace an existing active binding. Do not promise `FUNLOOM_USER_ALREADY_LINKED`, `already_bound`, or `rebind_required` from the platform API; show the current and target game accounts and confirm before any operation that may rebind.
 - Webhook events use an envelope with `id`, `type`, `appId`, `createdAt`, and `data`. Verify the raw body with `SHA256(webhookSecret)` as the HMAC key over `timestamp + "." + rawBody`; make delivery handling idempotent and return non-2xx only when a retry is intended.

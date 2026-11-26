@@ -9,7 +9,7 @@ Current public creator guidance starts with Funloom platform developer mode to c
 - `npm install @funloom/sdk`
 - `npm install -g @funloom/cli`
 
-The current public docs list `@funloom/sdk@0.1.1` and `@funloom/cli@0.1.1`. If the workspace provides newer Funloom SDK docs, treat those docs as the source of truth for package versions and method names.
+Install the current published `@funloom/sdk` and `@funloom/cli` packages without pinning a version in onboarding instructions. Treat the SDK documentation supplied by the workspace as the source of truth for available versions, exports, and method names.
 
 Use the target project's package manager and update its lockfile. Do not present internal local paths, absolute workspace paths, or Git dependencies as the normal creator experience unless the user explicitly says they are testing an unpublished SDK fork. If npm installation or CLI commands fail, classify that as a packaging, registry, or platform tooling regression to diagnose, not as evidence that public onboarding should fall back to local paths.
 
@@ -93,7 +93,7 @@ If the game already lets users enter their own AI key, preserve that local/self-
 
 - Existing user-provided keys may stay in the game's current local config if that is already the product behavior.
 - Funloom official AI must go through the game server or serverless layer with `@funloom/sdk/server`; never put an official AI key, `appSecret`, or chargeable AI call in browser code.
-- Server calls should use `funloom.ai.chatCompletions()` with a scene-specific `sceneCode`, explicit `diamondCost` or product-controlled cost, and a stable `idempotencyKey`.
+- Server calls should use `funloom.ai.chatCompletions()` with a configured `sceneCode`. For configured scenes, the platform owns model selection and usage-based billing; do not send `diamondCost` as an override. Chat `maxTokens` remains caller-controlled. Keep `diamondCost` only when maintaining a no-scene legacy App. A stable `idempotencyKey` protects legacy wallet consumption from duplicate charges but does not deduplicate provider calls.
 - A stable AI `idempotencyKey` deduplicates the Funloom wallet consume order only; it does not deduplicate the provider call or `traceId`. The current provider-first flow can return an API error after a successful model call if diamond consumption fails.
 - The browser may expose a provider switch such as `local` / `funloom`, but it should call the game backend for Funloom mode.
 - Before wiring Funloom official AI, identify every existing AI surface: text chat, narrative generation, structured JSON generation, image generation, voice, embeddings, moderation, or reranking. Ask the creator which surfaces should move to Funloom and which should stay self-key/local.
